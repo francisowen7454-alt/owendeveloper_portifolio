@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "ClientRequest": {
+      "title": "ClientRequest",
+      "description": "A website generation client inquiry created from the smart estimator and WhatsApp flow.",
+      "type": "object",
+      "properties": {
+        "clientName": {
+          "type": "string",
+          "description": "Full name of the client requesting website generation.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "websiteName": {
+          "type": "string",
+          "description": "Proposed name or brand of the website.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "businessType": {
+          "type": "string",
+          "description": "Business sector selected or described by the client.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "websiteType": {
+          "type": "string",
+          "description": "Type of website chosen by the client.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "pages": {
+          "type": "number",
+          "description": "Number of pages configured (1 to 30)."
+        },
+        "integrations": {
+          "type": "array",
+          "description": "List of selected integration identifiers or labels."
+        },
+        "answersSummary": {
+          "type": "string",
+          "description": "Summary of client confirmation question answers and desired behavior.",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "recommendationsSummary": {
+          "type": "string",
+          "description": "Recommended additions and trims calculated by the system.",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "projectTier": {
+          "type": "string",
+          "description": "Mapped project tier estimate.",
+          "enum": ["MVP", "Growth", "Enterprise"]
+        },
+        "estimatedBudget": {
+          "type": "string",
+          "description": "Calculated budget range string.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "estimatedTime": {
+          "type": "string",
+          "description": "Calculated generation/delivery timeframe string.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "description": "Workflow status managed by the portfolio owner.",
+          "enum": ["new", "contacted", "in_progress", "completed"]
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Whether the owner notification for this client request has been read."
+        },
+        "recipientEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Fixed owner email identifier for secure query routing.",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the client submitted the request."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the owner updated status or read state."
+        }
+      },
+      "required": [
+        "clientName",
+        "websiteName",
+        "businessType",
+        "websiteType",
+        "pages",
+        "integrations",
+        "answersSummary",
+        "recommendationsSummary",
+        "projectTier",
+        "estimatedBudget",
+        "estimatedTime",
+        "status",
+        "isRead",
+        "recipientEmail",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/clientRequests/{requestId}": {
+      "schema": "ClientRequest",
+      "description": "Stores client website generation calculations and triggers live owner notifications."
+    }
+  }
+}

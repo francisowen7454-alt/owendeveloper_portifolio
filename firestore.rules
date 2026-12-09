@@ -1,0 +1,117 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'francisowen.7454@gmail.com';
+    }
+
+    function isValidClientRequest(data) {
+      return data.keys().hasAll([
+          'clientName',
+          'websiteName',
+          'businessType',
+          'websiteType',
+          'pages',
+          'integrations',
+          'answersSummary',
+          'recommendationsSummary',
+          'projectTier',
+          'estimatedBudget',
+          'estimatedTime',
+          'status',
+          'isRead',
+          'recipientEmail',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'clientName',
+          'websiteName',
+          'businessType',
+          'websiteType',
+          'pages',
+          'integrations',
+          'answersSummary',
+          'recommendationsSummary',
+          'projectTier',
+          'estimatedBudget',
+          'estimatedTime',
+          'status',
+          'isRead',
+          'recipientEmail',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120
+        && data.websiteName is string && data.websiteName.size() >= 1 && data.websiteName.size() <= 120
+        && data.businessType is string && data.businessType.size() >= 1 && data.businessType.size() <= 100
+        && data.websiteType is string && data.websiteType.size() >= 1 && data.websiteType.size() <= 100
+        && data.pages is number && data.pages >= 1 && data.pages <= 30
+        && data.integrations is list && data.integrations.size() <= 6
+        && (data.integrations.size() == 0 || data.integrations[0] is string)
+        && data.answersSummary is string && data.answersSummary.size() >= 1 && data.answersSummary.size() <= 800
+        && data.recommendationsSummary is string && data.recommendationsSummary.size() >= 1 && data.recommendationsSummary.size() <= 800
+        && data.projectTier in ['MVP', 'Growth', 'Enterprise']
+        && data.estimatedBudget is string && data.estimatedBudget.size() >= 1 && data.estimatedBudget.size() <= 80
+        && data.estimatedTime is string && data.estimatedTime.size() >= 1 && data.estimatedTime.size() <= 80
+        && data.status in ['new', 'contacted', 'in_progress', 'completed']
+        && data.isRead is bool
+        && data.recipientEmail is string && data.recipientEmail == 'francisowen.7454@gmail.com'
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // Connectivity health-check document
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Website generation client inquiries & owner notifications
+    match /clientRequests/{requestId} {
+      allow get: if isBootstrappedAdmin() && isValidId(requestId);
+      allow list: if isBootstrappedAdmin() && existing().recipientEmail == 'francisowen.7454@gmail.com';
+      allow create: if isValidId(requestId)
+        && isValidClientRequest(incoming())
+        && incoming().status == 'new'
+        && incoming().isRead == false
+        && incoming().createdAt == request.time
+        && !('updatedAt' in incoming());
+      allow update: if isBootstrappedAdmin()
+        && isValidId(requestId)
+        && isValidClientRequest(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().recipientEmail == existing().recipientEmail
+        && incoming().clientName == existing().clientName
+        && incoming().websiteName == existing().websiteName
+        && incoming().businessType == existing().businessType
+        && incoming().websiteType == existing().websiteType
+        && incoming().pages == existing().pages
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'isRead', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+      allow delete: if isBootstrappedAdmin() && isValidId(requestId);
+    }
+  }
+}

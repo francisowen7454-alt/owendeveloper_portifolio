@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-primary: #3525CD;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #4F46E5;
+  --color-on-primary-container: #DAD7FF;
+  --color-secondary: #58579B;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #B6B4FF;
+  --color-on-secondary-container: #454386;
+  --color-tertiary: #7E3000;
+  --color-on-tertiary: #FFFFFF;
+  --color-surface: #FCF8FF;
+  --color-surface-dim: #DCD8E5;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F5F2FF;
+  --color-surface-container: #F0ECF9;
+  --color-surface-container-high: #EAE6F4;
+  --color-surface-container-highest: #E4E1EE;
+  --color-surface-variant: #E3E0F4;
+  --color-on-surface: #1B1B24;
+  --color-on-surface-variant: #464555;
+  --color-outline: #777587;
+  --color-outline-variant: #C7C4D8;
+  --color-inverse-surface: #302F39;
+  --color-inverse-on-surface: #F3EFFC;
+  --color-inverse-primary: #C3C0FF;
+  --color-scrim: #000000;
+}
+
+.dark {
+  --color-primary: #C3C0FF;
+  --color-on-primary: #1D00A5;
+  --color-primary-container: #4F46E5;
+  --color-on-primary-container: #DAD7FF;
+  --color-secondary: #C3C0FF;
+  --color-on-secondary: #2A276A;
+  --color-secondary-container: #413F82;
+  --color-on-secondary-container: #B0AEF9;
+  --color-tertiary: #FFB695;
+  --color-on-tertiary: #571F00;
+  --color-surface: #13121B;
+  --color-surface-dim: #13121B;
+  --color-surface-container-lowest: #0E0D16;
+  --color-surface-container-low: #1B1B24;
+  --color-surface-container: #1F1F28;
+  --color-surface-container-high: #2A2933;
+  --color-surface-container-highest: #35343E;
+  --color-surface-variant: #464555;
+  --color-on-surface: #E4E1EE;
+  --color-on-surface-variant: #C7C4D8;
+  --color-outline: #918FA1;
+  --color-outline-variant: #464555;
+  --color-inverse-surface: #1F1F28;
+  --color-inverse-on-surface: #E4E1EE;
+  --color-inverse-primary: #4D44E3;
+  --color-scrim: #000000;
+}
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary-container: var(--color-on-primary-container);
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
+  --color-secondary-container: var(--color-secondary-container);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+  --color-tertiary: var(--color-tertiary);
+  --color-on-tertiary: var(--color-on-tertiary);
+  --color-surface: var(--color-surface);
+  --color-surface-dim: var(--color-surface-dim);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-surface-variant: var(--color-surface-variant);
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+  --color-inverse-surface: var(--color-inverse-surface);
+  --color-inverse-on-surface: var(--color-inverse-on-surface);
+  --color-inverse-primary: var(--color-inverse-primary);
+  --color-scrim: var(--color-scrim);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Ubuntu", sans-serif;
+  --font-body: "Ubuntu", sans-serif;
+  --font-label: "Ubuntu", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-lg: 80px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(1%, -0.5%, 0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2%, 4%, 0) scale(1.02);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes barReveal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-1 {
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.animate-fade-up-2 {
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.animate-fade-up-3 {
+  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.animate-aurora-drift {
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-bar-reveal {
+  transform-origin: left center;
+  animation: barReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.bg-architectural-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-primary) 18%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-fade-up,
+  .animate-fade-up-1,
+  .animate-fade-up-2,
+  .animate-fade-up-3,
+  .animate-aurora-drift,
+  .animate-marquee,
+  .animate-bar-reveal {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
