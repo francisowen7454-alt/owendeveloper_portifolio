@@ -14,6 +14,11 @@ export function ContactSection({ t }: ContactSectionProps) {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const mailSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject.trim()}`);
+    const mailBody = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
+    );
+    window.location.href = `mailto:francisowen.7454@gmail.com?subject=${mailSubject}&body=${mailBody}`;
     setSubmitted(true);
   };
 

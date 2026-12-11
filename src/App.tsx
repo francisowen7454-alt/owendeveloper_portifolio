@@ -55,8 +55,15 @@ export default function App() {
   const [returnView, setReturnView] = useState<'full' | 'projects'>('full');
   const [highlightedServiceId, setHighlightedServiceId] = useState<string | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [lang, setLang] = useState<LanguageCode>('en');
-  const [isDark, setIsDark] = useState(false);
+  const [lang, setLang] = useState<LanguageCode>(() => {
+    const saved = window.localStorage.getItem('owen-language');
+    return saved && ['en', 'sw', 'fr', 'es', 'ar', 'zh', 'pt', 'de', 'ja', 'hi'].includes(saved)
+      ? (saved as LanguageCode)
+      : 'en';
+  });
+  const [isDark, setIsDark] = useState(() =>
+    window.localStorage.getItem('owen-theme') === 'dark',
+  );
   const [activeCaseStudyId, setActiveCaseStudyId] = useState<string>('promptsite');
   const [consultOpen, setConsultOpen] = useState(false);
   const [consultTopic, setConsultTopic] = useState('');
@@ -143,11 +150,13 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
+    window.localStorage.setItem('owen-theme', isDark ? 'dark' : 'light');
   }, [isDark]);
 
   useEffect(() => {
     document.documentElement.dir = t.dir;
     document.documentElement.lang = lang;
+    window.localStorage.setItem('owen-language', lang);
   }, [lang, t.dir]);
 
   useEffect(() => {

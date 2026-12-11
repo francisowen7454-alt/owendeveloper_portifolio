@@ -32,6 +32,18 @@ export function ConsultationModal({ t, open, topic, onClose }: ConsultationModal
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const message = [
+      'Hello Owen, I would like to book a consultation.',
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      `Preferred slot: ${slot}`,
+      `Topic: ${topic || t.scheduleConsultation}`,
+    ].join('\n');
+    window.open(
+      `https://wa.me/255759237454?text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener,noreferrer',
+    );
     setSubmitted(true);
   };
 
